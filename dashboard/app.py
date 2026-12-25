@@ -63,11 +63,13 @@ if not selected_cities or not selected_hours or not selected_weeks:
     st.warning("Select at least one city, hour band and week.")
     st.stop()
 
+# Operational metrics use city, hour-band and week filters only.
+# Experiment-group selection is applied separately in the experiment section,
+# so fixed operating costs are not incorrectly attributed to one experiment arm.
 filtered = df[
     df["city"].isin(selected_cities)
     & df["hour_band"].isin(selected_hours)
     & df["week"].isin(selected_weeks)
-    & df["experiment_group"].isin(selected_groups)
 ].copy()
 
 if filtered.empty:
