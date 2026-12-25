@@ -125,6 +125,11 @@ c4.metric("Variable Contribution / Order", f"₹{contribution_per_order:,.2f}")
 c5.metric("Repeat Customer Rate", f"{repeat_rate:.2f}%")
 c6.metric("On-time Delivery", f"{on_time_rate:.2f}%")
 
+st.caption(
+    "Operational metrics are based on selected cities, hours and weeks. "
+    "Experiment-group filtering applies only to the experiment section."
+)
+
 st.divider()
 
 # ==========================================
