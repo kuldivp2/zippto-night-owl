@@ -119,7 +119,7 @@ c2.metric("GMV", f"₹{total_gmv:,.0f}")
 c3.metric("Average Order Value", f"₹{aov:,.2f}")
 
 c4, c5, c6 = st.columns(3)
-c4.metric("Contribution / Order", f"₹{contribution_per_order:,.2f}")
+c4.metric("Variable Contribution / Order", f"₹{contribution_per_order:,.2f}")
 c5.metric("Repeat Customer Rate", f"{repeat_rate:.2f}%")
 c6.metric("On-time Delivery", f"{on_time_rate:.2f}%")
 
@@ -197,7 +197,7 @@ st.subheader("City-wise Night Profitability")
 
 if not night_orders.empty:
 
-    city_night = (
+    city_night_orders = (
         night_orders.groupby("city")
         .agg(
             orders=("order_id", "count"),
@@ -206,10 +206,17 @@ if not night_orders.empty:
         .reset_index()
     )
 
-    city_night = city_night.merge(
-        city_store_counts,
+    # Start from every selected city, not only cities with night orders.
+    # This ensures fixed store costs are included even for zero-order city-weeks.
+    city_night = city_store_counts.merge(
+        city_night_orders,
         on="city",
         how="left"
+    )
+
+    city_night["orders"] = city_night["orders"].fillna(0).astype(int)
+    city_night["variable_contribution"] = (
+        city_night["variable_contribution"].fillna(0.0)
     )
 
     city_night["fixed_store_cost"] = (
@@ -223,8 +230,11 @@ if not night_orders.empty:
         - city_night["fixed_store_cost"]
     )
 
+    # Profit per order is undefined when a city has zero night orders.
     city_night["profit_per_order"] = (
-        city_night["total_profit"] / city_night["orders"]
+        city_night["total_profit"] / city_night["orders"].where(
+            city_night["orders"] > 0
+        )
     )
 
     fig_city = px.bar(
