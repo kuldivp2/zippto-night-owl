@@ -110,21 +110,38 @@ The interactive Streamlit dashboard provides:
 - Free-delivery experiment comparison.
 - Filtered order-level data.
 
-## 🤖 AI Usage and Human Verification
+## 🤖 AI Judgment: Assistance, Verification and One Mistake
 
-AI assistance was used to support:
+### Where AI helped
 
-- Python and pandas code development.
-- Data-cleaning logic.
-- Statistical analysis interpretation.
-- Dashboard development.
-- Business recommendation drafting.
+AI was used as an assistant during the project to:
 
-Human verification included checking duplicate counts, timestamp conversions, refund matching, cost assumptions, experiment group sizes and profitability calculations against the source data.
+- Draft and explain Python/pandas code for cleaning, grouping and joining the datasets.
+- Help reason through mixed timestamp formats and the UTC-to-IST conversion.
+- Suggest ways to calculate customer-level experiment metrics, including users with zero orders.
+- Help interpret confidence intervals, p-values and the difference between order growth and contribution.
+- Support the Streamlit dashboard structure and the first draft of business recommendations.
 
-**AI mistake identified:** An early profitability calculation did not correctly incorporate refund adjustments. The calculation was reviewed against the cost-sheet formula and corrected before the final dashboard.
+AI did not make the final business decision. The analysis and recommendation were checked against the dataset and cost assumptions.
 
-AI-assisted outputs were treated as hypotheses until verified against the underlying data.
+### What was verified by a human
+
+The outputs were checked against the source data and notebook calculations, including:
+
+- Duplicate order IDs and the 3,702 extra rows removed.
+- City-name standardisation and timestamp conversion to IST.
+- Refund matching to original delivered orders.
+- The cost-sheet assumptions: 22% gross margin, ₹7 packaging per order and ₹2,300 per night-enabled store per night.
+- Experiment assignment counts, zero-order users, pre-experiment balance, confidence intervals and p-values.
+- Night contribution, fixed store costs and the final operating-loss calculation.
+
+### One AI mistake and how it was corrected
+
+An early profitability calculation did not correctly incorporate refund adjustments. If left uncorrected, this would overstate the contribution available to cover rider, packaging and night-store costs.
+
+The calculation was checked against the supplied cost-sheet methodology and refund records, then corrected before the final profitability figures were used in the dashboard and CFO memo.
+
+**Lesson:** AI-generated code and explanations can be useful starting points, but financial calculations must be reconciled to the source data and business definitions before they are trusted.
 
 ## 💡 Business Recommendation
 
