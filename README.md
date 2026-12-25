@@ -13,13 +13,22 @@ An end-to-end GenAI-assisted data analytics project investigating late-night ord
 
 Zippto wants to understand whether its late-night operations (12 AM–4 AM IST) are financially sustainable.
 
-The analysis focuses on five questions:
+The notebook answers all 12 supplied business questions, covering:
 
-1. How much do late-night orders contribute to total business?
-2. Are night orders profitable after rider, packaging and store costs?
-3. Which cities perform best and worst at night?
-4. Does free delivery increase customer orders?
-5. Does the increase in orders translate into higher contribution?
+1. Cleaned delivered-order count across all 16 weeks.
+2. Net GMV by city since launch, ranked.
+3. Night share of orders since launch.
+4. Day and Night average order value.
+5. Day and Night on-time delivery percentage.
+6. Contribution margin per order after rider, packaging and night-store costs.
+7. City with the most negative Night contribution per order.
+8. Night repeat rate.
+9. Day and Night refund rate.
+10. Duplicate order rows removed.
+11. Raw rows with UTC-stamped timestamps.
+12. Night orders per assigned experiment user and free-delivery lift.
+
+Each question is paired with the calculation used to answer it in the analysis notebook.
 
 ## 📊 Key Business Findings
 
@@ -32,7 +41,7 @@ The analysis focuses on five questions:
 | Day on-time delivery | 66.58% |
 | Night on-time delivery | 80.31% |
 | Day profit per order | ₹94.88 |
-| Night profit per order | -₹24.36 |
+| Day contribution margin per order | ₹94.88 |\n| Night contribution margin per order (after fixed store costs) | -₹24.36 |
 | Total night operating loss | ₹7,14,893 |
 
 ### City-wise Night Profitability
