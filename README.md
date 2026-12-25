@@ -1,16 +1,170 @@
-# zippto-night-owl
-data analysis (genAI)
+# 🌙 Zippto Night Owl
+### Are Late-Night Orders Making or Losing Money?
 
-**Period:** 28 Sep – 22 Nov 2026 | **Decision:** Prioritise profitable night growth over raw order volume.
+An end-to-end GenAI-assisted data analytics project investigating late-night order profitability, customer behaviour, city performance and the impact of free delivery.
 
-### Snapshot
-- **Volume share:** 16.89% of delivered orders
-- **Unit economics:** ₹1.35M pre-fixed contribution − ₹2.06M fixed night-store costs = **−₹714,893 net loss** (**−₹24.36 / order**)
-- **City spread:** Best: Bengaluru (−₹4.69/order) | Worst: Hyderabad (−₹54.67), Gurugram (−₹53.49)
-- **Customer behavior:** Lower AOV (₹475 vs. ₹575 day), higher on-time rate (80.31% vs. 66.58% day)
-- **Free-delivery test:** +0.131 orders/customer, but **−₹7.75 total contribution/customer** (−₹12.73 night); uplift fades to near zero by Week 8
+## 🚀 Live Project
 
-### Recommendations
-- **Skip unrestricted free delivery;** run targeted promos with MOV caps, eligibility limits, and margin guardrails.
-- **Audit Hyderabad & Gurugram** store-level utilisation before deciding on closures or expansion.
-- **Caveats:** Fixed costs are allocated by night-enabled store count (not actual utilisation); baseline balance does not guarantee full covariate balance; post-window persistence is untested.
+- **Live Dashboard:** [Open Zippto Night Owl Dashboard](https://zippto-night-owl-me.streamlit.app/)
+- **Analysis Notebook:** [Google Colab Analysis](https://colab.research.google.com/drive/1upiMxNlmRiUhCEn2Wbj-W7zx5ggdq-hr?usp=sharing)
+- **CFO Decision Memo:** [Read CFO Memo](cfo_memo.md)
+
+## 🎯 Business Problem
+
+Zippto wants to understand whether its late-night operations (12 AM–4 AM IST) are financially sustainable.
+
+The analysis focuses on five questions:
+
+1. How much do late-night orders contribute to total business?
+2. Are night orders profitable after rider, packaging and store costs?
+3. Which cities perform best and worst at night?
+4. Does free delivery increase customer orders?
+5. Does the increase in orders translate into higher contribution?
+
+## 📊 Key Business Findings
+
+| Metric | Finding |
+|---|---:|
+| Total analysed orders | 173,726 |
+| Night order share | 16.89% |
+| Day average order value | ₹575.30 |
+| Night average order value | ₹475.08 |
+| Day on-time delivery | 66.58% |
+| Night on-time delivery | 80.31% |
+| Day profit per order | ₹94.88 |
+| Night profit per order | -₹24.36 |
+| Total night operating loss | ₹7,14,893 |
+
+### City-wise Night Profitability
+
+| City | Profit per Night Order |
+|---|---:|
+| Bengaluru | -₹4.69 |
+| Mumbai | -₹12.34 |
+| Gurugram | -₹53.49 |
+| Hyderabad | -₹54.67 |
+
+### Free Delivery Experiment
+
+The experiment compared 21,098 free-delivery users with 20,902 control users.
+
+| Metric | Control | Free Delivery |
+|---|---:|---:|
+| Conversion rate | 89.82% | 89.83% |
+| Placed orders per user | 4.188 | 4.319 |
+| Contribution per user | ₹362.12 | ₹354.37 |
+| Night contribution per user | ₹38.44 | ₹25.71 |
+
+**Main finding:** Free delivery increased order frequency but reduced overall contribution by ₹7.75 per assigned customer and night contribution by ₹12.73 per assigned customer.
+
+The night contribution difference was statistically significant (p < 0.001).
+
+## 🧹 Data Quality and Preparation
+
+The analysis included:
+
+- Duplicate order detection and removal.
+- City-name standardisation.
+- UTC-to-IST timestamp normalisation.
+- Test-order exclusion.
+- Refund matching with original orders.
+- Separation of Day and Night orders.
+- Inclusion of customers with zero orders in experiment analysis.
+
+## 💰 Unit Economics Methodology
+
+Net revenue:
+
+`22% × (GMV - Discount) + Delivery Fee - Refund Adjustment`
+
+Contribution:
+
+`Net Revenue - Rider Cost - Packaging Cost`
+
+Night operating profit:
+
+`Night Contribution Before Fixed Costs - Night Store Costs`
+
+Cost assumptions:
+
+- Gross margin on goods: 22%.
+- Packaging: ₹7 per order.
+- Rider cost: varies by hour.
+- Night store cost: ₹2,300 per night-enabled store per night.
+- Night operations: 12 AM–4 AM IST.
+
+There are 16 night-enabled stores across four cities.
+
+## 📈 Dashboard Features
+
+The interactive Streamlit dashboard provides:
+
+- City filters.
+- Day/Night filters.
+- Weekly filters.
+- Experiment-group filters.
+- KPI cards for orders, GMV, AOV and delivery performance.
+- Night profitability after fixed store costs.
+- City-wise night profitability.
+- Weekly order trends.
+- Free-delivery experiment comparison.
+- Filtered order-level data.
+
+## 🤖 AI Usage and Human Verification
+
+AI assistance was used to support:
+
+- Python and pandas code development.
+- Data-cleaning logic.
+- Statistical analysis interpretation.
+- Dashboard development.
+- Business recommendation drafting.
+
+Human verification included checking duplicate counts, timestamp conversions, refund matching, cost assumptions, experiment group sizes and profitability calculations against the source data.
+
+**AI mistake identified:** An early profitability calculation did not correctly incorporate refund adjustments. The calculation was reviewed against the cost-sheet formula and corrected before the final dashboard.
+
+AI-assisted outputs were treated as hypotheses until verified against the underlying data.
+
+## 💡 Business Recommendation
+
+Avoid unrestricted free delivery for late-night orders.
+
+Instead:
+
+- Test targeted promotions with minimum order values.
+- Review night operations in Hyderabad and Gurugram.
+- Improve store utilisation.
+- Monitor contribution per assigned customer rather than order volume alone.
+- Continue experiments before expanding night operations.
+
+## 🛠️ Technology Stack
+
+- Python
+- Pandas
+- NumPy
+- SciPy
+- Plotly
+- Streamlit
+- Google Colab
+- GitHub
+
+## 📁 Repository Structure
+
+```text
+zippto-night-owl/
+│
+├── README.md
+├── cfo_memo.md
+├── analysis.ipynb
+├── requirements.txt
+│
+└── dashboard/
+    ├── app.py
+    ├── dashboard_data.csv
+    └── experiment_user_metrics.csv
+```
+
+## 👨‍💻 Project Summary
+
+Zippto Night Owl is a data analytics project that combines data cleaning, unit economics, customer experimentation, statistical testing and interactive visualisation to determine whether late-night delivery operations create sustainable business value.
