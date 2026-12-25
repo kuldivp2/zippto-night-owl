@@ -6,7 +6,7 @@ An end-to-end GenAI-assisted data analytics project investigating late-night ord
 ## 🚀 Live Project
 
 - **Live Dashboard:** [Open Zippto Night Owl Dashboard](https://zippto-night-owl-me.streamlit.app/)
-- **Analysis Notebook:** [Google Colab Analysis](https://colab.research.google.com/drive/1upiMxNlmRiUhCEn2Wbj-W7zx5ggdq-hr?usp=sharing)
+- **Analysis Notebook:** [Google Colab Analysis](https://colab.research.google.com/drive/11NlZrFKYLG-WKtOaF87KvHq7becsXOPw?usp=sharing)
 - **CFO Decision Memo:** [Read CFO Memo](cfo_memo.md)
 
 ## 🎯 Business Problem
