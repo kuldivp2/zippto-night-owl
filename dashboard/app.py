@@ -67,6 +67,7 @@ filtered = df[
     df["city"].isin(selected_cities)
     & df["hour_band"].isin(selected_hours)
     & df["week"].isin(selected_weeks)
+    & df["experiment_group"].isin(selected_groups)
 ].copy()
 
 if filtered.empty:
