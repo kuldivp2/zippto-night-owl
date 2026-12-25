@@ -1,8 +1,6 @@
 # zippto-night-owl
 data analysis (genAI)
 
-## Zippto Night Owl — CFO Memo Summary
-
 **Period:** 28 Sep – 22 Nov 2026 | **Decision:** Prioritise profitable night growth over raw order volume.
 
 ### Snapshot
