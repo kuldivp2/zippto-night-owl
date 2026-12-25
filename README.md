@@ -50,10 +50,10 @@ The experiment compared 21,098 free-delivery users with 20,902 control users.
 
 | Metric | Control | Free Delivery |
 |---|---:|---:|
-| Conversion rate | 89.82% | 89.83% |
-| Placed orders per user | 4.188 | 4.319 |
-| Contribution per user | ₹362.12 | ₹354.37 |
-| Night contribution per user | ₹38.44 | ₹25.71 |
+| Placed-order conversion rate | 89.82% | 89.83% |
+| Placed orders per assigned user (delivered + cancelled) | 4.188 | 4.319 |
+| Delivered-order contribution per assigned user (before fixed store costs) | ₹362.12 | ₹354.37 |
+| Night contribution per assigned user (before fixed store costs) | ₹38.44 | ₹25.71 |
 
 **Main finding:** Free delivery increased order frequency but reduced overall contribution by ₹7.75 per assigned customer and night contribution by ₹12.73 per assigned customer.
 
@@ -156,8 +156,11 @@ zippto-night-owl/
 │
 ├── README.md
 ├── cfo_memo.md
-├── analysis.ipynb
+├── Zippto_Night_Owl_Analysis.ipynb
 ├── requirements.txt
+│
+├── sql/
+│   └── analysis.sql
 │
 └── dashboard/
     ├── app.py
