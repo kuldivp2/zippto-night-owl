@@ -9,6 +9,51 @@ An end-to-end GenAI-assisted data analytics project investigating late-night ord
 - **Analysis Notebook:** [Google Colab Analysis](https://colab.research.google.com/drive/11NlZrFKYLG-WKtOaF87KvHq7becsXOPw?usp=sharing)
 - **CFO Decision Memo:** [Read CFO Memo](cfo_memo.md)
 
+## ▶️ How to Start the Application
+
+### Prerequisites
+
+- Python 3
+- `pip`
+
+### Installation
+
+From a terminal, clone the repository and enter the project directory:
+
+```bash
+git clone <repository-url>
+cd zippto-night-owl
+```
+
+Create and activate a virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+On Windows, activate the virtual environment with:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Run the Dashboard
+
+Start the Streamlit application from the repository root:
+
+```bash
+streamlit run dashboard/app.py
+```
+
+Open `http://localhost:8501` in a browser. Streamlit also prints the local dashboard URL in the terminal.
+
 ## 🎯 Business Problem
 
 Zippto wants to understand whether its late-night operations (12 AM–4 AM IST) are financially sustainable.
