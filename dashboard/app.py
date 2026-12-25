@@ -148,11 +148,12 @@ if not night_orders.empty:
         night_profit / len(night_orders)
     )
 
-    n1, n2, n3 = st.columns(3)
+  n1, n2, n3, n4 = st.columns(4)
 
-    n1.metric("Night Orders", f"{len(night_orders):,}")
-    n2.metric("Fixed Night Store Cost", f"₹{fixed_night_cost:,.0f}")
-    n3.metric("Night Profit After Fixed Costs", f"₹{night_profit:,.0f}")
+n1.metric("Night Orders", f"{len(night_orders):,}")
+n2.metric("Fixed Night Store Cost", f"₹{fixed_night_cost:,.0f}")
+n3.metric("Night Operating Profit", f"₹{night_profit:,.0f}")
+n4.metric("Profit per Night Order", f"₹{night_profit_per_order:,.2f}")
 
     st.metric(
         "Night Profit per Order",
